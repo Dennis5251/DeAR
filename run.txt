@@ -1,0 +1,993 @@
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/Breast \
+       --output_dir output/pretrain_DANN_env0\
+       --algorithm DANN\
+       --test_envs 0\
+       --dataset BREAST\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain0\
+       --adapt_algorithm=T3A
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain0\
+       --adapt_algorithm=TentPreBN
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain0\
+       --adapt_algorithm=AdaNPC
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain0\
+       --adapt_algorithm=TAST
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain0\
+       --adapt_algorithm=GraTa
+       
+
+
+
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/Breast \
+       --output_dir output/pretrain_env0_resnet50BN\
+       --algorithm ERM\
+       --test_envs 0\
+       --dataset BREAST\
+       --hparams "{\"backbone\": \"resnet50-BN\"}" 
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=T3A
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=TentPreBN
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=AdaNPC
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=ReCAP
+       
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=EATA
+       
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=SAR
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=DeYO
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=AdaNPCBN
+       
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_resnet50BN\
+       --adapt_algorithm=AdaNPCPLATA
+
+       
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/Breast \
+       --output_dir output/pretrain_env0_ViT-B_16\
+       --algorithm ERM\
+       --test_envs 0\
+       --dataset BREAST\
+       --hparams "{\"backbone\": \"ViT-B16\"}" 
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_ViT-B_16\
+       --adapt_algorithm=TentPreBN
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_ViT-B_16\
+       --adapt_algorithm=T3A
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_ViT-B_16\
+       --adapt_algorithm=EATA
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_ViT-B_16\
+       --adapt_algorithm=T3A
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/pretrain_env0_ViT-B_16\
+       --adapt_algorithm=T3A
+
+++++++++++++++++++++ PACS ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+1-1. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env0_resnet50\
+       --algorithm ERM\
+       --test_envs 0\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+1-2. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env0_ViT-B16\
+       --algorithm ERM\
+       --test_envs 0\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"ViT-B16\"}" 
+2-1. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env1_resnet50\
+       --algorithm ERM\
+       --test_envs 1\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+2-2. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env1_ViT-B16\
+       --algorithm ERM\
+       --test_envs 1\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"ViT-B16\"}" 
+3-1. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50\
+       --algorithm ERM\
+       --test_envs 3\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+3-2. *
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env2_ViT-B16\
+       --algorithm ERM\
+       --test_envs 2\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"ViT-B16\"}" 
+4-1.
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50\
+       --algorithm ERM\
+       --test_envs 3\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+4-2.
+python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_ViT-B16\
+       --algorithm ERM\
+       --test_envs 3\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"ViT-B16\"}" 
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++ PACS AdaNPC +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+1.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env0_resnet50\
+       --adapt_algorithm=AdaNPC
+1.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env0_ViT-B16\
+       --adapt_algorithm=AdaNPC
+2.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env1_resnet50\
+       --adapt_algorithm=AdaNPC
+2.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env1_ViT-B16\
+       --adapt_algorithm=AdaNPC
+3.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env2_resnet50\
+       --adapt_algorithm=AdaNPC
+3.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env2_ViT-B16\
+       --adapt_algorithm=AdaNPC
+4.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env3_resnet50\
+       --adapt_algorithm=AdaNPC
+4.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS\
+       --input_dir=output/PACS/pretrain_env3_ViT-B16\
+       --adapt_algorithm=AdaNPC
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+++++++++++++++++++++ PACS AdaNPCPLATA +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+1.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env0_resnet50\
+       --adapt_algorithm=AdaNPCPLATA
+1.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env0_ViT-B16\
+       --adapt_algorithm=AdaNPCPLATA
+
+2.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env1_resnet50\
+       --adapt_algorithm=AdaNPCPLATA
+2.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env1_ViT-B16\
+       --adapt_algorithm=AdaNPCPLATA
+
+3.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env2_resnet50\
+       --adapt_algorithm=AdaNPCPLATA
+3.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env2_ViT-B16\
+       --adapt_algorithm=AdaNPCPLATA
+
+4.1
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env3_resnet50\
+       --adapt_algorithm=AdaNPCPLATA
+4.2
+python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env3_ViT-B16\
+       --adapt_algorithm=AdaNPCPLATA
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env3_resnet50 \
+    --adapt_algorithm=AdaNPC_DualFusion
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/PACS/pretrain_env3_resnet50\
+       --adapt_algorithm=AdaNPC
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/PACS/pretrain_env0_resnet50\
+       --adapt_algorithm=AdaNPC_CORAL
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.unsupervised_adaptation_PACS_PLATA\
+       --input_dir=output/PACS/pretrain_env3_resnet50\
+       --adapt_algorithm=AdaNPCPLATA
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=output/PACS/pretrain_env3_resnet50\
+       --adapt_algorithm=AgreementAdaNPC
+       
+       
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50\
+       --algorithm ERM\
+       --test_envs 3\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+
+CUDA_VISIBLE_DEVICES=0 python tsne_domainbed_features.py \
+  --data_dir /data/hzd/dataset/PACS/ \
+  --ckpt /data/hzd/TTA_SOTA/PLATA/output/PACS/pretrain_env3_resnet50/IID_best.pkl \
+  --dataset PACS \
+  --algorithm ERM \
+  --test_envs 3 \
+  --color_by domain \
+  --save tsne_domain.png
+
+CUDA_VISIBLE_DEVICES=0 python tsne_domainbed_features.py \
+  --data_dir /data/hzd/dataset/PACS/ \
+  --ckpt /data/hzd/TTA_SOTA/PLATA/output/PACS/pretrain_env3_resnet50/IID_best.pkl \
+  --dataset PACS \
+  --algorithm ERM \
+  --test_envs 3 \
+  --color_by label \
+  --save tsne_label.png
+
+CUDA_VISIBLE_DEVICES=0 python tsne_domainbed_testenv_highlight.py \
+  --data_dir /data/hzd/dataset/PACS/ \
+  --ckpt /data/hzd/TTA_SOTA/PLATA/output/PACS/pretrain_env3_resnet50/IID_best.pkl \
+  --dataset PACS \
+  --algorithm ERM \
+  --test_envs 3 \
+  --save tsne_env3_correct_vs_wrong.png
+
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=/data/hzd/TTA_SOTA/PLATA/sweep_output/1\
+       --command_launcher multi_gpu\
+       --algorithms DANN\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 3
+
+************************************************************************************
+
+python -m domainbed.scripts.collect_results\
+       --input_dir=output/PACS/pretrain_env3_resnet50
+
+************************************************************************************
+
+************************************************************************************
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env0_resnet50 \
+    --adapt_algorithm=AdaNPC_Soft
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env0_resnet50 \
+    --adapt_algorithm=AdaNPC
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env1_resnet50 \
+    --adapt_algorithm=ImprovedAdaNPC
+
+************************************************************************************
+
+************************************************************************************
+
+python -m domainbed.scripts.collect_results\
+       --input_dir=output/PACS/pretrain_env0_resnet50
+
+************************************************************************************
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50_LoRA \
+       --algorithm ResNet_MoE_LoRA \
+       --test_envs 3 \
+       --dataset PACS \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.5, \"use_sam\": true, \"lr\": 0.001}" \
+       --seed 0 \
+       --trial_seed 0
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50_LoRA \
+       --algorithm ERM \
+       --test_envs 3 \
+       --dataset PACS \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.5, \"use_sam\": true, \"lr\": 0.001}" \
+       --seed 0 \
+       --trial_seed 0
+
+************************************************************************************
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env3_resnet50_LoRA\
+    --adapt_algorithm=AdaNPC_Soft
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+    --input_dir=output/PACS/pretrain_env1_resnet50_LoRA\
+    --adapt_algorithm=AdaNPC
+
+
+************************************************************************************
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS_new/pretrain_env3_resnet50\
+       --algorithm ERM\
+       --test_envs 3\
+       --dataset PACS\
+       --hparams "{\"backbone\": \"resnet50\"}" 
+
+
+
+
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS/pretrain_env3_resnet50_LoRA_lr0005 \
+       --algorithm ResNet_MoE_LoRA\
+       --test_envs 3 \
+       --dataset PACS \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}" \
+       --seed 0 \
+       --trial_seed 0
+
+
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train_moe\
+       --data_dir /data/hzd/dataset/PACS/ \
+       --output_dir output/PACS_new/pretrain_env3_resnet50_moe_seed0 \
+       --algorithm ResNet_MoE_LoRA\
+       --test_envs 3 \
+       --dataset PACS \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0001, \"batch_size\": 32}" \
+       --seed 0 \
+       --trial_seed 0
+
+
+
+++++++++++++++++++++++++++++++++
+python -m domainbed.scripts.collect_results\
+       --input_dir=output/PACS/pretrain_env3_resnet50
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/TerraIncognita_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/PACS_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+Delete incomplete sweeps:
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/PACS_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+************************************************************************************
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/ColoredMNIST_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets ColoredMNIST\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+Delete incomplete sweeps:
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/ColoredMNIST_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets ColoredMNIST\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+python -m domainbed.scripts.collect_results\
+       --input_dir=./sweep_output/official_configs/ColoredMNIST_ERM_BN/
+
+
+
+====================================================================================
+RotatedMNIST
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/RotatedMNIST_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets RotatedMNIST\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+Delete incomplete sweeps:
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/RotatedMNIST_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets RotatedMNIST\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+====================================================================================
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/ColoredMNIST_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets ColoredMNIST\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/OfficeHome_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets OfficeHome\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+Delete incomplete sweeps:
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/official_configs/OfficeHome_ERM_BN/\
+       --command_launcher local\
+       --algorithms ERM\
+       --datasets OfficeHome\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\"}"
+
+====================================================================================
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.visualize_adanpc_soft_knn \
+    --input_dir output/PACS/pretrain_env3_resnet50 \
+    --save_dir knn_vis/PACS_pretrain_env3_resnet50 \
+    --k 5
+====================================================================================
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.unsupervised_adaptation \
+       --input_dir=sweep_output/official_configs/ColoredMNIST_ERM_BN/8c0ec08a13d899100cb002bbdae5a2f5 \
+       --adapt_algorithm=TentFull
+====================================================================================
+python -m domainbed.scripts.collect_results\
+       --input_dir=./sweep_output/official_configs/ColoredMNIST_ERM_BN/
+
+ERM TentFull T3A  SHOT EATA AdaNPC AdaNPC_Soft
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output/official_configs/PACS_ERM_BN\
+       --results_file results.jsonl
+
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output/official_configs/PACS_ERM_BN\
+       --results_file results_AdaNPC_Soft_train.jsonl
+
+
+
+
+
+
+
+====================================================================================
+###########################
+进行MoLRE训练
+dataset: ColoredMNIST RotatedMNIST OfficeHome TerraIncognita PACS
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm ResNet_MoE_LoRA\
+       --test_envs 3 \
+       --dataset PACS \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}" \
+       --seed 0 \
+       --trial_seed 0
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm ResNet_MoE_LoRA\
+       --test_envs 3 \
+       --dataset ColoredMNIST \
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}" \
+       --seed 0 \
+       --trial_seed 0
+
+       
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/MoLRE/\
+       --command_launcher local\
+       --algorithms ResNet_MoE_LoRA\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}"
+
+Delete incomplete sweeps:
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/MoLRE/\
+       --command_launcher local\
+       --algorithms ResNet_MoE_LoRA\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}"
+
+
+python -m domainbed.scripts.collect_results\
+       --input_dir=./sweep_output/MoLRE_BN_lre-4
+==================================================================
+debug:
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm ERM_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --hparams "{\"backbone\": \"resnet50-BN\", \"use_sam\": true, \"lr\": 0.0005}" \
+       --seed 0 \
+       --trial_seed 0
+success!!!
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/ERM_BN_SAM/\
+       --command_launcher local\
+       --algorithms ERM_SAM\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"use_sam\": true, \"lr\": 0.0005}"
+
+实验结果用了SAM反而acc下降？训练域对应的验证集准确率也很低？
+这与之前的实验结果不符合，找寻原因。。。。
+换一种SAM的启动方式，放到方法体中，不放到流程当中。或者可能是数据加载方式不同了？试试使用默认准确率（影响这么大？会吗）
+----真的有用，lr默认e-4，测试pacs test【3】，acc提高
+
+python -m domainbed.scripts.sweep delete_incomplete\
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/ERM_BN_SAM1/\
+       --command_launcher local\
+       --algorithms ERM_SAM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"use_sam\": true}"
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/ERM_BN_SAM1/\
+       --command_launcher local\
+       --algorithms ERM_SAM\
+       --datasets OfficeHome TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"use_sam\": true}"
+
+python -m domainbed.scripts.sweep delete_incomplete\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/ERM_BN_SAM/\
+       --command_launcher local\
+       --algorithms OfficeHome TerraIncognita PACS\
+       --datasets OfficeHome\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"use_sam\": true, \"lr\": 0.0005}"
+
+
+
+================================================================================
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/MoLRE_BN/\
+       --command_launcher local\
+       --algorithms ResNet_MoE_LoRA\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.0005}"
+
+提高学习率试试：
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/MoLRE_BN_lre-4/\
+       --command_launcher local\
+       --algorithms ResNet_MoE_LoRA\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"backbone\": \"resnet50-BN\", \"num_experts\": 3, \"lora_r\": 16, \"lambda_ortho\": 0.1, \"use_sam\": true, \"lr\": 0.001}"
+
++++++++++++++++++++++++++++++++++
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=sweep_output/MoLRE_BN_lre-4_Tinc/a768936963285522fd76a54962fb516f\
+       --adapt_algorithm=AdaNPC_Soft
+
+ERM TentFull T3A  SHOT EATA AdaNPC AdaNPC_Soft
+--results_file results.jsonl
+       --results_file results_AdaNPC_Soft_train.jsonl
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output/EGSA_SAM_BN\
+       --results_file results.jsonl
+
+
+=================================EGSA=================================
+python -m domainbed.scripts.sweep delete_incomplete\
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm EGSA\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --hparams "{\"backbone\": \"resnet50-BN\"}" \
+       --seed 0 \
+       --trial_seed 0
+
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/EGSA_BN/\
+       --command_launcher local\
+       --algorithms EGSA\
+       --datasets OfficeHome TerraIncognita PACS\
+       --n_hparams 3\
+       --n_trials 1\
+       --single_test_envs
+
+
+*************************************************************
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm EGSA_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --hparams "{\"backbone\": \"resnet50-BN\"}" \
+       --seed 0 \
+       --trial_seed 0
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/EGSA_SAM_BN_lre-3/\
+       --command_launcher local\
+       --algorithms EGSA_SAM\
+       --datasets OfficeHome\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams "{\"lr\": 0.001}"
+
+========================================================================
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output/MoLRE_BN_lre-4_Tinc\
+       --results_file results.jsonl
+
+========================EGSA + MoLRE====================================
+EGSA_MoE_SAM
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm EGSA_MoE_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --seed 0 \
+       --trial_seed 0
+
+CUDA_VISIBLE_DEVICES=1 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/EGSA_MoE_SAM/\
+       --command_launcher local\
+       --algorithms EGSA_MoE_SAM\
+       --datasets OfficeHome\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs
+
+# ==========================================
+# 阶段 1: Baseline (保底收敛层)
+# 仅保留基础特征和边缘提取，关闭 SAM, DANN, Ortho 和 Smooth
+# ==========================================
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir ./train_output/ablation_study/stage1_baseline_lr1e-4\
+       --algorithm EGSA_MoE_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --seed 0 \
+       --trial_seed 0 \
+       --hparams '{"lr": 1e-4, "lambda_edge": 1.0, "lambda_dann": 0.0, "lambda_ortho": 0.0, "lambda_smooth": 0.0, "sam_rho": 0.0}'
+
+# ==========================================
+# 阶段 2: 激活 SAM (平滑约束)
+# 在 Baseline 基础上开启 SAM (rho=0.05)
+# ==========================================
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir ./train_output/ablation_study/env0/stage2_add_sam_rho5e-2\
+       --algorithm EGSA_MoE_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --seed 0 \
+       --trial_seed 0 \
+       --hparams '{"lr": 5e-5, "lambda_edge": 1.0, "lambda_dann": 0.0, "lambda_ortho": 0.0, "lambda_smooth": 0.0, "sam_rho": 0.05}'
+
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir ./train_output/ablation_study/env0/stage2_add_sam_rho2e-2\
+       --algorithm EGSA_MoE_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --seed 0 \
+       --trial_seed 0 \
+       --hparams '{"lr": 5e-5, "lambda_edge": 1.0, "lambda_dann": 0.0, "lambda_ortho": 0.0, "lambda_smooth": 0.0, "sam_rho": 0.02}'
+
+
+
+==============================================================================
+PACS OfficeHome TerraIncognita
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output/EGSA_MoE_SAM_0304\
+       --command_launcher local\
+       --algorithms EGSA_MoE_SAM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 5e-5}'
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/EGSA_MoE_SAM_l1e-4_w5e-4\
+       --command_launcher local\
+       --algorithms EGSA_MoE_SAM\
+       --datasets PACS OfficeHome TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 1e-4, "weight_decay": 5e-4}'
+
+
+
+===============================================================================
+python -m domainbed.scripts.sweep delete_incomplete\
+PACS OfficeHome TerraIncognita
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir debugging\
+       --algorithm MoLRE_SAM\
+       --test_envs 0 \
+       --dataset OfficeHome \
+       --hparams '{"lr": 1e-4, "weight_decay": 5e-4}' \
+       --seed 0 \
+       --trial_seed 0
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/MoLRE_l1e-4_w5e-4_new\
+       --command_launcher local\
+       --algorithms MoLRE_SAM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 1e-4, "weight_decay": 5e-4}'
+
+"lambda_ortho"
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/MoLRE_l5e-5_w5e-4_o1e-2\
+       --command_launcher local\
+       --algorithms MoLRE_SAM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 5e-5, "weight_decay": 5e-4, "lambda_ortho": 0.01}'
+===============================================================================
+EGSA_SAM [weight_decay: 1e-4，甚至 5e-4]
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir sweep_TTA\
+       --algorithm EGSA_SAM\
+       --test_envs 0 \
+       --dataset TerraIncognita \
+       --hparams '{"lr": 5e-5, "weight_decay": 5e-4}' \
+       --seed 0 \
+       --trial_seed 0
+
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/EGSA_l5e-5_w5e-4\
+       --command_launcher local\
+       --algorithms EGSA_SAM\
+       --datasets PACS\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 5e-5, "weight_decay": 5e-4}'
+
+
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/EGSA_l1e-4_w5e-4\
+       --command_launcher local\
+       --algorithms EGSA_SAM\
+       --datasets TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 1e-4, "weight_decay": 5e-4}'
+
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output_new/EGSA_l5e-5_w5e-4\
+       --results_file results.jsonl
+
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_output_new/EGSA_MoE_SAM_l1e-4_w5e-4_sub\
+       --results_file results.jsonl
+
+===============================================================================
+sweep_TTA
+
+python -m domainbed.scripts.collect_results_tta\
+       --input_dir=sweep_TTA/EGSA_TerraInc/l1e-4_w1e-4\
+       --results_file results.jsonl
+
+python -m domainbed.scripts.unsupervised_adaptation\
+       --input_dir=sweep_TTA/EGSA_MoLRE/lr5e-5_w3e-4\
+       --adapt_algorithm=AdaNPC_Soft
+
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.train\
+       --data_dir /data/hzd/dataset\
+       --output_dir sweep_TTA/EGSA_SAM_1e-4_w1e-4\
+       --algorithm EGSA_SAM\
+       --test_envs 0 \
+       --dataset TerraIncognita \
+       --hparams '{"lr": 1e-4, "weight_decay": 1e-4}' \
+       --seed 0 \
+       --trial_seed 0
+
+EGSA_SAM
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_TTA/EGSA_TerraInc/l1e-4_w1e-4\
+       --command_launcher local\
+       --algorithms EGSA_SAM\
+       --datasets TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 1e-4, "weight_decay": 1e-4}'
+
+EGSA_MoE_SAM
+CUDA_VISIBLE_DEVICES=0 python -m domainbed.scripts.sweep launch\
+       --data_dir=/data/hzd/dataset\
+       --output_dir=./sweep_output_new/EGSA_MoLRE/lr5e-5_w3e-4\
+       --command_launcher local\
+       --algorithms EGSA_MoE_SAM\
+       --datasets TerraIncognita\
+       --n_hparams 1\
+       --n_trials 1\
+       --single_test_envs\
+       --hparams '{"lr": 5e-5, "weight_decay": 3e-4}'
